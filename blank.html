@@ -198,6 +198,67 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
 .dir-tag .use{font-size:10px;opacity:.7;}
 .dir-tag .del{border:0;background:transparent;color:var(--accent);font-size:15px;line-height:1;padding:0 2px;opacity:.65;}
 .dir-tag .del:hover{opacity:1;}
+/* ===== 日历 ===== */
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-top:18px;}
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;}
+.cal-h .m{font-family:Georgia,serif;font-size:16px;}
+.cal-h button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--soft);}
+.cal-h button:hover{border-color:var(--accent);color:var(--accent);}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px;}
+.cal-week span{text-align:center;font-size:11px;color:var(--faint);padding:3px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-d{position:relative;border:1.5px solid transparent;border-radius:10px;min-height:52px;padding:4px 4px 5px;text-align:center;font-size:12px;cursor:pointer;transition:.15s;background:var(--paper);display:flex;flex-direction:column;align-items:center;}
+.cal-d:not(.has):hover{border-color:var(--accent2);}
+.cal-d.out{opacity:.35;cursor:default;}
+/* 已安排：黑色圆角边框，无填充 */
+.cal-d.has{border:1.5px solid #1E1E1E;}
+.cal-d .n{font-size:13px;color:var(--ink);line-height:1.2;}
+/* 完成度标记：占格子下方约 2/3 高度 */
+.cal-d .mk{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:22px;}
+.cal-d .mk svg{width:19px;height:19px;overflow:visible;display:block;}
+.cal-d.today{background:var(--accentsoft);}
+.cal-d.today .n{color:var(--accent);font-weight:700;}
+.cal-d.sel{background:#FFF6F1;box-shadow:0 0 0 2px var(--accent);}
+.cal-d .st{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:50%;}
+.cal-d .st.red{background:var(--red);}
+.cal-d .st.yellow{background:var(--yellow);}
+.cal-d .st.green{background:var(--green);}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--soft);align-items:center;}
+.cal-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;}
+.cal-legend .lg-box{display:inline-block;width:11px;height:11px;border:1.5px solid #1E1E1E;border-radius:4px;margin-right:4px;vertical-align:-1px;}
+.cal-legend svg{width:13px;height:13px;vertical-align:-2px;margin-right:3px;overflow:visible;}
+/* 单日卡片移除按钮 */
+.todo-card .rm{position:absolute;top:8px;right:8px;width:22px;height:22px;border:1px solid var(--line);background:var(--card);border-radius:50%;font-size:11px;line-height:1;color:var(--faint);cursor:pointer;z-index:3;padding:0;}
+.todo-card .rm:hover{border-color:var(--red);color:var(--red);}
+.todo-card{position:relative;}
+/* 当天状态选择 */
+.daystatus{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;}
+.daystatus .lab{font-size:12px;color:var(--soft);}
+.daystatus button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:5px 13px;font-size:12px;color:var(--soft);transition:.15s;}
+.daystatus button.on.red{background:#FBEDE9;border-color:var(--red);color:var(--red);}
+.daystatus button.on.yellow{background:#FAF2DC;border-color:var(--yellow);color:var(--yellow);}
+.daystatus button.on.green{background:#EAF3EC;border-color:var(--green);color:var(--green);}
+.daystatus .desc{font-size:11px;color:var(--faint);flex:1;min-width:160px;}
+/* 任务块与项目套组 */
+.set-list{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow:auto;}
+.set-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--card);}
+.set-item .t{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.set-item .t b{font-size:13px;}
+.set-item .t span{font-size:11px;color:var(--faint);}
+.set-item .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.set-item .acts button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:11.5px;color:var(--soft);}
+.set-item .acts button:hover{border-color:var(--accent);color:var(--accent);}
+.set-item .acts button.danger:hover{border-color:var(--red);color:var(--red);}
+.block-days{display:flex;flex-direction:column;gap:7px;max-height:42vh;overflow:auto;margin-top:6px;}
+.block-day{display:flex;align-items:center;gap:9px;border:1px dashed var(--line2);border-radius:10px;padding:8px 11px;}
+.block-day .d{font-size:12px;color:var(--soft);width:92px;flex:none;}
+.block-day select{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);font-size:12px;}
+.light-legend{display:grid;gap:8px;}
+.light-legend .row{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.6;color:var(--soft);}
+.light-legend .row b{flex:none;width:42px;}
+.light-legend .row.red b{color:var(--red);}
+.light-legend .row.yellow b{color:var(--yellow);}
+.light-legend .row.green b{color:var(--green);}
 @media(max-width:640px){
   .stats3{grid-template-columns:1fr;}
   .grid{grid-template-columns:1fr;}
@@ -259,9 +320,13 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
       <div class="guide-h">✦ 怎么用这本手账（约 1 分钟看完）</div>
       <ol class="guide-ol">
         <li><b>先定方向</b>：点「开始设定」，新建第一张卡片——选分级（红/黄/绿）、挑一个大方向。方向不够用？点「＋ 自定义」或在卡片库「⚑ 管理方向」里添加你自己的标签。</li>
-        <li><b>永久还是单次</b>：新建卡片时左下角默认勾选「永久加入卡片库」——会存入库可反复使用；取消勾选则只作为今天的一次性计划，完成后不留库。</li>
-        <li><b>每天挑几件</b>：在「今日打卡」点「从卡片库多选」，可按分级、大方向快速筛选，勾选想做的加入今天。</li>
-        <li><b>做到就盖戳</b>：点今天的卡片勾选完成，它会变透明粉并盖上日期印章。完成时会有花瓣飘落的小动画，进入新章节还有横幅提示——都是一闪而过的触发动画，不会挡住页面。</li>
+        <li><b>永久还是单次</b>：新建卡片时左下角默认勾选「永久加入卡片库」——会存入库可反复使用；取消勾选则只作为当天的一次性计划，完成后不留库。</li>
+        <li><b>先看今天的状态</b>：主页状态栏选一个灯号，它描述的是你<b>当天</b>还剩多少余裕（时间/精力/注意力/情绪）——红灯=除生活工作已无余力、黄灯=还有一点但不多、绿灯=余裕很多。点「灯号含义」看详解。</li>
+        <li><b>用日历提前安排</b>：主页最下方是日历，点选任意日期就能给后面日子排卡片；<b>黑色圆角框</b>表示已安排，框内手绘标记表示完成度（绿勾=全部完成或 80% 以上、黄圈=完成一部分、红叉=全部未完成），右上角小色点是当天灯号。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方。</li>
+        <li><b>任务块与项目套组</b>：点「▦ 任务块」进入，可以直接选已有任务块，或起名字+勾卡片新建一个，一键应用到任意日期；「▤ 项目套组」按天数把任务块排进连续日子（单日 list 选一个任务块、多日 list 每天各选一个，允许留空白日子），还能存为永久模板反复复用。</li>
+        <li><b>重复也不怕</b>：追加时如果那天已经排过同一个任务，会弹窗提醒「已存在 N 轮」，可选不追加或全部追加；追加的每一轮各自独立结算。排好后点日历任意一天，就能单独给那天增减卡片。</li>
+        <li><b>随机安排</b>：不想自己挑时点「🎲 随机安排」，选好当天灯号后自动抽任务——红灯给全部红灯任务，黄灯再加 2-3 个黄灯，绿灯再加 3-4 个绿灯；抽完点「start」加入所选日期。</li>
+        <li><b>做到就盖戳</b>：点当天的卡片勾选完成，它会变透明粉并盖上日期印章。完成时会有花瓣飘落的小动画，进入新章节还有横幅提示——都是一闪而过的触发动画，不会挡住页面。</li>
         <li><b>回头看旅途</b>：「人生旅途」页有心情 Top3、关键词云、写给自己的话，以及日/周/月/季/年回顾——不为批判，只看你走到了哪里。</li>
         <li><b>背景音乐</b>：默认会为你播放一段轻缓纯音乐（浏览器实时合成，无需联网）；点右上「♪ 音乐」可暂停、调音量，或换成你自己的本地音乐。</li>
         <li><b>记得备份</b>：所有数据只存在你这台设备的浏览器里。定期点右上「存档 → 导出备份」保存 JSON，换设备时导入即可。</li>
@@ -316,10 +381,15 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
         <div class="date serif" id="todayDate"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn ghost sm" onclick="openPick()">＋ 从卡片库多选</button>
+          <button class="btn ghost sm" onclick="openRandom()">🎲 随机安排</button>
+          <button class="btn ghost sm" onclick="openSetModal()">▦ 任务块</button>
+          <button class="btn ghost sm" onclick="openBlockModal()">▤ 项目套组</button>
           <button class="btn sm" onclick="openCardEditor(null)">＋ 新建卡片</button>
         </div>
       </div>
+      <div class="daystatus" id="dayStatusBar"></div>
       <div id="todayArea"></div>
+      <div class="cal" id="calBox"></div>
       <div class="panel" style="margin-top:18px;">
         <h3><span class="ic">◷</span> 最近打卡</h3>
         <div id="recentArea"></div>
@@ -404,7 +474,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
       <div class="fld"><label>照片（压缩后存本机）</label><div class="photo-row"><input type="file" id="lm-photo" accept="image/*"><img class="photo-prev" id="lm-prev"><span id="lm-photo-hint" style="font-size:11px;color:var(--faint);">选择后自动压缩</span></div></div>
     </div>
     <div class="box-f">
-      <button class="btn danger" onclick="deleteLog()">移除今日</button>
+      <button class="btn danger" onclick="deleteLog()">从这一天移除</button>
       <button class="btn ghost" onclick="closeMask('logModal')">取消</button>
       <button class="btn" onclick="saveLog()">保存记录</button>
     </div>
@@ -446,6 +516,10 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
         </div>
       </div>
       <div class="fld">
+        <label>升级自动备份（版本更新前自动保存，最多留 3 份）</label>
+        <div class="set-list" id="autoBackupList"></div>
+      </div>
+      <div class="fld">
         <label>危险操作</label>
         <div class="io-row"><button class="btn danger sm" onclick="resetAll()">清空全部数据</button></div>
       </div>
@@ -465,6 +539,119 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
       <div class="hint" style="margin-top:14px;">系统自带方向不可删除；自定义方向在没有卡片使用时可删除。删除后相关下拉会同步更新。</div>
     </div>
     <div class="box-f"><button class="btn" onclick="closeMask('tagModal')">完成</button></div>
+  </div>
+</div>
+
+<!-- 任务块（卡片打包）管理弹窗：可选已有 / 新建并直接勾卡 -->
+<div class="mask" id="setModal">
+  <div class="box wide">
+    <div class="box-h"><div><h2 class="serif">任务块</h2><div class="meta">把常一起做的卡片打包成一个任务块，一键加入某一天</div></div><button class="x" onclick="closeMask('setModal')">×</button></div>
+    <div class="box-b">
+      <div class="fld"><label>已有任务块</label><div class="set-list" id="setList"></div></div>
+      <div class="fld" style="margin-bottom:0;">
+        <label id="setEditLabel">新建任务块</label>
+        <div class="tag-manage-row">
+          <input type="text" id="setNameInput" placeholder="给任务块起个名字，例如：晨间例行">
+          <button class="btn ghost sm" onclick="newSetDraft()">清空 / 新建</button>
+        </div>
+        <div class="tools" style="margin:6px 0 8px;">
+          <input type="text" id="setSearch" placeholder="搜索卡片…" oninput="renderSetCards()">
+          <select id="setLevel" onchange="renderSetCards()"><option value="">全部分级</option><option value="红灯">红灯</option><option value="黄灯">黄灯</option><option value="绿灯">绿灯</option></select>
+          <select id="setDir" onchange="renderSetCards()"><option value="">全部大方向</option></select>
+        </div>
+        <div class="pick-list" id="setCardList"></div>
+        <div class="hint" id="setPickInfo" style="margin-top:8px;"></div>
+      </div>
+    </div>
+    <div class="box-f">
+      <button class="btn ghost" onclick="closeMask('setModal')">关闭</button>
+      <button class="btn" onclick="saveSetDraft()">保存任务块</button>
+    </div>
+  </div>
+</div>
+
+<!-- 项目套组（按时间跨度排任务块）弹窗 -->
+<div class="mask" id="blockModal">
+  <div class="box wide">
+    <div class="box-h"><div><h2 class="serif">项目套组</h2><div class="meta">按时间跨度把任务块排进连续的日子</div></div><button class="x" onclick="closeMask('blockModal')">×</button></div>
+    <div class="box-b">
+      <div class="fld-row">
+        <div class="fld"><label>项目套组名称</label><input type="text" id="blkName" placeholder="例如：本周冲刺"></div>
+        <div class="fld"><label>时间长度（天）</label><input type="number" id="blkDays" min="1" max="60" value="1" oninput="renderBlockDays()"></div>
+      </div>
+      <div class="fld"><label>起始日期</label><input type="date" id="blkStart" onchange="renderBlockDays()"></div>
+      <div class="fld"><label>每天选择一个任务块（可留空作为空白日子）</label><div class="block-days" id="blkDayList"></div></div>
+      <div class="fld" style="margin-bottom:0;"><label class="chkline"><input type="checkbox" id="blkPermanent"> 存为永久记忆项目套组模板</label><div class="hint" style="margin-top:8px;font-size:11px;">勾选后保存为模板，以后可一键复用；不勾选则只生效一次。</div></div>
+      <div class="fld" style="margin-top:14px;margin-bottom:0;"><label>已保存的项目套组模板</label><div class="set-list" id="blkSaved"></div></div>
+    </div>
+    <div class="box-f">
+      <button class="btn ghost" onclick="closeMask('blockModal')">取消</button>
+      <button class="btn" onclick="applyBlock()">应用到这些日子</button>
+    </div>
+  </div>
+</div>
+
+<!-- 随机安排弹窗（两版共用） -->
+<div class="mask" id="randomModal">
+  <div class="box">
+    <div class="box-h"><div><h2 class="serif">随机安排</h2><div class="meta" id="rndMeta">按当天状态自动匹配任务</div></div><button class="x" onclick="closeMask('randomModal')">×</button></div>
+    <div class="box-b">
+      <div class="hint" style="margin-bottom:12px;">先确定今天的状态灯号，系统会按规则自动抽取任务：</div>
+      <div class="daystatus" style="margin-bottom:12px;" id="rndStatus"></div>
+      <div class="light-legend" id="rndLegend"></div>
+      <div class="fld" style="margin-top:14px;margin-bottom:0;"><label>本次抽到的任务</label><div class="set-list" id="rndResult"></div></div>
+    </div>
+    <div class="box-f">
+      <button class="btn ghost" onclick="closeMask('randomModal')">取消</button>
+      <button class="btn" onclick="confirmRandom()">start</button>
+    </div>
+  </div>
+</div>
+
+<!-- 重复任务提醒弹窗（两版共用） -->
+<div class="mask" id="dupModal">
+  <div class="box">
+    <div class="box-h"><div><h2 class="serif">发现重复任务</h2><div class="meta" id="dupMeta"></div></div><button class="x" onclick="dupCancel()">×</button></div>
+    <div class="box-b">
+      <div class="hint" style="margin-bottom:10px;">下面这些任务在对应日期已经排过了。选择追加的话，每一轮都会<b>各自独立结算</b>（单独打勾、单独记录心情与照片），追加数量不限。</div>
+      <div class="set-list" id="dupList"></div>
+    </div>
+    <div class="box-f">
+      <button class="btn ghost" onclick="dupCancel()">取消</button>
+      <button class="btn ghost" onclick="dupSkip()">不追加重复项</button>
+      <button class="btn" onclick="dupAddAll()">全部追加</button>
+    </div>
+  </div>
+</div>
+
+<!-- 灯号含义说明弹窗（两版共用） -->
+<div class="mask" id="lightModal">
+  <div class="box">
+    <div class="box-h"><div><h2 class="serif">红 / 黄 / 绿灯是什么意思</h2><div class="meta">它描述的是你「当天」的整体状态</div></div><button class="x" onclick="closeMask('lightModal')">×</button></div>
+    <div class="box-b">
+      <div class="hint" style="margin-bottom:12px;">灯号不是给任务打分，而是如实描述<b>今天这一天</b>还剩多少余裕——包括时间、精力、注意力、情绪等。状态会变，所以每天都值得重新选一次。</div>
+      <div class="light-legend">
+        <div class="row red"><b>红灯</b><span>今天除了生活与工作，已经<b>没有余力</b>再承接其他任务了。能守住本分就已很好，别硬撑。</span></div>
+        <div class="row yellow"><b>黄灯</b><span>今天<b>还有一点余裕，但不多</b>。适合做一两件推进型的事，做完就收。</span></div>
+        <div class="row green"><b>绿灯</b><span>今天<b>余裕很多</b>，可以多接一些任务，把想推进的事往前推一截。</span></div>
+      </div>
+      <div class="hint" style="margin-top:14px;">卡片上的「分级」同样用红/黄/绿标注：红灯任务=每天的本分、黄灯任务=有余力时推进、绿灯任务=长期探索。你在当天选了灯号后，「随机安排」会按这个状态来匹配任务数量。</div>
+    </div>
+    <div class="box-f"><button class="btn" onclick="closeMask('lightModal')">明白了</button></div>
+  </div>
+</div>
+
+<!-- 版本更新公告弹窗（两版共用） -->
+<div class="mask" id="newsModal">
+  <div class="box wide">
+    <div class="box-h"><div><h2 class="serif">✦ 本次更新内容</h2><div class="meta" id="newsMeta">五年自由之旅 · 新版本</div></div><button class="x" onclick="closeNews()">×</button></div>
+    <div class="box-b">
+      <div class="hint" id="newsBackup" style="margin-bottom:10px;display:none;"></div>
+      <div class="guide-box" style="margin:0;">
+        <ol class="guide-ol" id="newsList"></ol>
+      </div>
+    </div>
+    <div class="box-f"><button class="btn" onclick="closeNews()">知道了</button></div>
   </div>
 </div>
 
@@ -492,12 +679,17 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
     <div class="box-b">
       <div class="guide-box" style="margin:0;">
         <ol class="guide-ol">
-          <li><b>建立卡片</b>：在「卡片库」点「新建卡片」，设定分级（红=日常必做/黄=进阶目标/绿=长期探索）、大方向、待体验的具体行动和满意程度。左下角勾选「永久加入卡片库」才会存入库；不勾选则只作为今天的一次性计划。</li>
+          <li><b>建立卡片</b>：在「卡片库」点「新建卡片」，设定分级、大方向、待体验的具体行动和满意程度。左下角勾选「永久加入卡片库」才会存入库；不勾选则只作为所选日期的一次性计划。</li>
           <li><b>自定义方向</b>：大方向不够用时，点编辑框里的「＋ 自定义」，或在卡片库点「⚑ 管理方向」添加/删除标签。默认方向不可删，自定义方向在没有卡片使用时可删。</li>
-          <li><b>卡片库管理</b>：卡片库里的永久卡片随时可「编辑」修改内容或「删除」；删除后历史打卡记录仍会保留。一次性计划不进卡片库，完成后从今日列表移除即可。</li>
-          <li><b>每日打卡</b>：在「今日打卡」点「从卡片库多选」，可按分级/大方向/关键词筛选，勾选想做的加入今天。做到的点开勾选完成——卡片变透明粉并盖日期印章。</li>
-          <li><b>记录心情</b>：勾选时可选择心情、写下思考和给自己的寄语，还能添加照片（自动压缩后存在本机）。</li>
-          <li><b>触发动画</b>：完成打卡会飘落花瓣、新建卡片会冒出小芽、加入今天有滑入提示、跨章节有横幅庆祝。都是事件触发的短暂动画，播完自动消失，不会常驻屏幕中央。</li>
+          <li><b>卡片库管理</b>：卡片库里的永久卡片随时可「编辑」修改内容或「删除」；删除后历史打卡记录仍会保留。一次性计划不进卡片库，完成后从当天列表移除即可。</li>
+          <li><b>当天状态灯号</b>：主页状态栏的红/黄/绿灯描述的是你<b>当天</b>的整体状态（时间、精力、注意力、情绪），不是给任务打分。<b>红灯</b>=除生活与工作已无余力再接其他任务；<b>黄灯</b>=还有一点余裕但不多；<b>绿灯</b>=余裕很多可以多做点。点状态栏的「灯号含义」可随时查看。</li>
+          <li><b>日历排期</b>：主页最下方是日历，点选任意日期即可提前安排后面日子的卡片。<b>黑色圆角框</b>=当天已安排；框内下方的手绘标记表示完成度——<b>绿色打勾</b>=全部完成或完成 80% 以上、<b>黄色空心圈</b>=完成了一部分、<b>红色打叉</b>=全部未完成；右上角小色点是当天灯号。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方显示。点「回到今天」可快速返回。</li>
+          <li><b>任务块</b>：把常一起做的卡片打包成一个任务块并自定义命名，之后一键应用到任意日期。点主页「▦ 任务块」进入：上半部分是<b>已有任务块</b>（可应用到所选日期、选择/编辑、删除），下半部分直接<b>起名字 + 勾选卡片</b>后点「保存任务块」就能新建。</li>
+          <li><b>项目套组</b>：按时间跨度把任务块排进连续日子。<b>单日 list</b>：天数填 1，选一个任务块，用在起始日当天；<b>多日 list</b>：填天数后每天各选一个任务块，作用于从起始日起的连续日子（含当天），可以留空作为<b>空白日子</b>。勾选「存为永久记忆项目套组模板」后可反复一键复用。</li>
+          <li><b>随机安排</b>：点「🎲 随机安排」，先选当天灯号再点「抽取任务」——<b>红灯</b>出现全部红灯分级任务；<b>黄灯</b>额外随机出现 2-3 个黄灯任务；<b>绿灯</b>再额外随机出现 3-4 个绿灯任务。抽完点「start」即加入所选日期。</li>
+          <li><b>重复任务与单日增减</b>：追加卡片时如果该任务在那天已经排过，会弹窗提醒「已存在 N 轮」，你可以选<b>不追加</b>或<b>全部追加</b>；追加的每一轮都<b>各自独立结算</b>（单独打勾、单独记录），数量不限。多日追加会逐日逐项提醒。排好之后，点日历上任意一天，就能单独给那天<b>增加卡片</b>（多选/任务块/项目套组/随机安排）或点卡片右上角 ✕ <b>移除单条</b>。</li>
+          <li><b>每日打卡与记录</b>：勾选完成会变透明粉并盖日期印章；点开卡片可选择心情、写下思考和寄语，还能添加照片（自动压缩后存在本机）。</li>
+          <li><b>触发动画</b>：完成打卡会飘落花瓣、新建卡片会冒出小芽、加入当天有滑入提示、跨章节有横幅庆祝。都是事件触发的短暂动画，播完自动消失，不会常驻屏幕中央。</li>
           <li><b>背景音乐</b>：默认播放一段轻缓纯音乐（浏览器实时合成、无需联网）；点顶部「♪ 音乐」可暂停/播放、调音量，或「换成我的音乐」选本地音频，自定义音乐只存本机。</li>
           <li><b>数据备份</b>：点「存档 → 导出备份」保存 JSON 文件。清理浏览器数据会清空记录，请定期备份；换设备时用「导入备份」恢复。</li>
         </ol>
@@ -550,6 +742,15 @@ var DEFAULT_MOODS = ["开心","平静","充实","疲惫","焦虑","低落","感�
 var STATE=null;                 // {options:{level,direction,mood}, cards:[], logs:[], nextId:1, createdAt}
 var LEVELS=[], DIRS=[], MOODS=[], CARDS=[], LOGS=[];
 var CUR_TAB='today', EDIT_CARD_ID=null, EDIT_LOG_ID=null, PHOTO_DATA=null, PICK_SET={};
+var CUR_DATE=today();           // 当前正在查看/安排的日期（日历点选可改）
+var CAL_YM=null;                // 日历显示的年月
+var RND_PICK=[];                // 随机安排本次抽到的卡片 id
+function ensureStateShape(){
+  if(!STATE.sets)STATE.sets=[];
+  if(!STATE.blocks)STATE.blocks=[];
+  if(!STATE.dayStatus)STATE.dayStatus={};
+  if(!STATE.meta)STATE.meta={};
+}
 
 /* ============ 工具 ============ */
 function $(id){return document.getElementById(id);}
@@ -571,7 +772,7 @@ function startAmbient(){}
 
 /* ============ 新建状态 & 启动 ============ */
 function freshState(withPreset){
-  var st={options:{level:DEFAULT_LEVELS.slice(),direction:DEFAULT_DIRS.slice(),mood:DEFAULT_MOODS.slice()},cards:[],logs:[],nextId:1,createdAt:new Date().toISOString(),mode:BUILD_MODE};
+  var st={options:{level:DEFAULT_LEVELS.slice(),direction:DEFAULT_DIRS.slice(),mood:DEFAULT_MOODS.slice()},cards:[],logs:[],sets:[],blocks:[],dayStatus:{},meta:{},nextId:1,createdAt:new Date().toISOString(),mode:BUILD_MODE};
   
   return st;
 }
@@ -597,13 +798,16 @@ function onboard(mode){
 function enterApp(){
   LEVELS=STATE.options.level.slice();DIRS=STATE.options.direction.slice();MOODS=STATE.options.mood.slice();
   $('onboardView').style.display='none';$('appView').style.display='block';
+  autoBackupOnUpgrade();
   bootApp();
+  maybeShowNews();
 }
 function bootApp(){
   $('todayDate').innerHTML=today()+'<small>'+['周日','周一','周二','周三','周四','周五','周六'][new Date().getDay()]+'</small>';
   loadData();buildSelects();renderAll();
 }
 function loadData(){
+  ensureStateShape();
   CARDS=STATE.cards.filter(function(x){return !x.archived;}).sort(function(a,b){return (a.card_no||0)-(b.card_no||0);});
   LOGS=STATE.logs.slice().sort(function(a,b){return String(b.log_date||'').localeCompare(String(a.log_date||''));});
 }
@@ -669,6 +873,336 @@ function renderMoodBtns(){
   MOODS.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=m;b.onclick=function(){b.classList.toggle('on');};el.appendChild(b);});
 }
 
+/* ============ 任务块（卡片打包：可选已有 / 新建并直接勾卡） ============ */
+var SET_EDIT_ID=null, SET_DRAFT={};
+function openSetModal(){
+  ensureStateShape();
+  newSetDraft(true);
+  var sel=$('setDir');
+  if(sel){
+    sel.innerHTML='<option value="">全部大方向</option>';
+    DIRS.slice().sort(function(a,b){return a.localeCompare(b,'zh');}).forEach(function(d){
+      var o=document.createElement('option');o.value=d;o.textContent=d;sel.appendChild(o);
+    });
+  }
+  if($('setSearch'))$('setSearch').value='';
+  if($('setLevel'))$('setLevel').value='';
+  if($('setDir'))$('setDir').value='';
+  renderSetList();renderSetCards();
+  $('setModal').classList.add('on');
+}
+function newSetDraft(silent){
+  SET_EDIT_ID=null;SET_DRAFT={};
+  if($('setNameInput'))$('setNameInput').value='';
+  if($('setEditLabel'))$('setEditLabel').textContent='新建任务块';
+  if(!silent){renderSetCards();}
+}
+function editSet(id){
+  var s=STATE.sets.find(function(x){return x.id===id;});if(!s){toast('任务块不存在');return;}
+  SET_EDIT_ID=id;SET_DRAFT={};
+  (s.card_ids||[]).forEach(function(cid){
+    if(STATE.cards.some(function(c){return c.id===cid&&!c.archived;}))SET_DRAFT[cid]=true;
+  });
+  $('setNameInput').value=s.name;
+  $('setEditLabel').textContent='编辑任务块：'+s.name;
+  renderSetCards();
+}
+function renderSetCards(){
+  var el=$('setCardList');if(!el)return;
+  var kw=(($('setSearch')&&$('setSearch').value)||'').trim().toLowerCase();
+  var lvl=($('setLevel')&&$('setLevel').value)||'';
+  var dir=($('setDir')&&$('setDir').value)||'';
+  var list=CARDS.filter(function(c){
+    if(c.permanent===false)return false;
+    if(lvl&&c.level!==lvl)return false;
+    if(dir&&c.direction!==dir)return false;
+    if(kw&&((c.action+' '+(c.standard||'')).toLowerCase().indexOf(kw)<0))return false;
+    return true;
+  });
+  if(!list.length){el.innerHTML='<div class="empty">没有符合条件的永久卡片，换个筛选条件，或先去卡片库新建。</div>';}
+  else{
+    var h='';
+    list.forEach(function(c){
+      var checked=SET_DRAFT[c.id]?' checked':'';
+      h+='<label class="pick-item"><input type="checkbox" data-id="'+c.id+'"'+checked+' onchange="SET_DRAFT['+c.id+']=this.checked;updateSetPickInfo();">'
+        +'<span class="pl-t"><b>'+esc(c.action)+'</b><span>'+esc(c.direction)+' · '+esc(c.level)+'</span></span></label>';
+    });
+    el.innerHTML=h;
+  }
+  updateSetPickInfo();
+}
+function updateSetPickInfo(){
+  var n=Object.keys(SET_DRAFT).filter(function(k){return SET_DRAFT[k];}).length;
+  if($('setPickInfo'))$('setPickInfo').textContent='已勾选 '+n+' 张卡片'+(SET_EDIT_ID?'（保存后覆盖原任务块）':'（保存后生成新的任务块）');
+}
+function saveSetDraft(){
+  var name=($('setNameInput').value||'').trim();
+  if(!name){toast('请先给任务块起个名字');return;}
+  var ids=Object.keys(SET_DRAFT).filter(function(k){return SET_DRAFT[k];}).map(Number)
+    .filter(function(id){return STATE.cards.some(function(c){return c.id===id&&!c.archived;});});
+  if(!ids.length){toast('请至少勾选一张卡片');return;}
+  if(SET_EDIT_ID){
+    var s=STATE.sets.find(function(x){return x.id===SET_EDIT_ID;});
+    if(s){s.name=name;s.card_ids=ids;}
+  }else{
+    STATE.sets.push({id:newId(),name:name,card_ids:ids,created_at:new Date().toISOString()});
+  }
+  if(!persist())return;
+  newSetDraft(true);renderSetList();renderSetCards();
+  toast('任务块「'+name+'」已保存');
+}
+function renderSetList(){
+  var el=$('setList');if(!el)return;el.innerHTML='';
+  if(!STATE.sets.length){el.innerHTML='<div class="empty">还没有任务块。在下面起个名字、勾好卡片，点「保存任务块」就能创建。</div>';return;}
+  STATE.sets.forEach(function(s){
+    var live=(s.card_ids||[]).filter(function(id){return STATE.cards.some(function(c){return c.id===id&&!c.archived;});});
+    var item=document.createElement('div');item.className='set-item';
+    var t=document.createElement('div');t.className='t';
+    var b=document.createElement('b');b.textContent=s.name;t.appendChild(b);
+    var sp=document.createElement('span');sp.textContent=live.length+' 张卡片';t.appendChild(sp);
+    item.appendChild(t);
+    var acts=document.createElement('div');acts.className='acts';
+    var apply=document.createElement('button');apply.textContent='应用到 '+fmtCN(CUR_DATE);apply.onclick=function(){applySet(s.id,CUR_DATE);};
+    var edit=document.createElement('button');edit.textContent='选择 / 编辑';edit.onclick=function(){editSet(s.id);};
+    var del=document.createElement('button');del.className='danger';del.textContent='删除';del.onclick=function(){deleteSet(s.id);};
+    acts.appendChild(apply);acts.appendChild(edit);acts.appendChild(del);
+    item.appendChild(acts);
+    el.appendChild(item);
+  });
+}
+function deleteSet(id){
+  var s=STATE.sets.find(function(x){return x.id===id;});if(!s)return;
+  if(!confirm('确定删除任务块「'+s.name+'」吗？卡片本身不会被删除。'))return;
+  STATE.sets=STATE.sets.filter(function(x){return x.id!==id;});
+  if(!persist())return;
+  if(SET_EDIT_ID===id)newSetDraft(true);
+  renderSetList();renderSetCards();toast('已删除');
+}
+
+/* ============ 追加与重复检测（每次追加都提醒已有几轮） ============ */
+var DUP_PLAN=null;
+function planAdd(entries,label){
+  var fresh=[],dup=[];
+  (entries||[]).forEach(function(e){
+    (e.ids||[]).forEach(function(id){
+      var c=cardById(id);if(!c||c.archived)return;
+      var rounds=STATE.logs.filter(function(l){return l.log_date===e.date&&l.card_id===id;}).length;
+      var row={date:e.date,id:id,action:c.action,rounds:rounds};
+      (rounds>0?dup:fresh).push(row);
+    });
+  });
+  if(!fresh.length&&!dup.length){toast('没有可追加的卡片');return 0;}
+  if(dup.length){DUP_PLAN={fresh:fresh,dup:dup,label:label||''};openDupModal();return 0;}
+  commitAdd(fresh,label);
+  return fresh.length;
+}
+function commitAdd(rows,label){
+  rows.forEach(function(r){
+    STATE.logs.push({id:newId(),card_id:r.id,log_date:r.date,done:false,done_at:null,mood:'',thought:'',message:'',photo_data:null,created_at:new Date().toISOString()});
+  });
+  if(!persist())return;
+  loadData();renderAll();
+  if(rows.length)playFx('flyin');
+  toast((label?label+' · ':'')+'已追加 '+rows.length+' 件');
+}
+function openDupModal(){
+  var h='';
+  DUP_PLAN.dup.forEach(function(r){
+    h+='<div class="set-item"><div class="t"><b>'+esc(r.action)+'</b><span>'+fmtCN(r.date)+' · 已存在 '+r.rounds+' 轮</span></div></div>';
+  });
+  $('dupList').innerHTML=h;
+  $('dupMeta').textContent='重复 '+DUP_PLAN.dup.length+' 项 · 全新 '+DUP_PLAN.fresh.length+' 项';
+  $('dupModal').classList.add('on');
+}
+function dupSkip(){
+  var p=DUP_PLAN;DUP_PLAN=null;closeMask('dupModal');
+  if(p&&p.fresh.length)commitAdd(p.fresh,p.label);else toast('已跳过重复项，没有新增');
+}
+function dupAddAll(){
+  var p=DUP_PLAN;DUP_PLAN=null;closeMask('dupModal');
+  if(p)commitAdd(p.fresh.concat(p.dup),p.label);
+}
+function dupCancel(){DUP_PLAN=null;closeMask('dupModal');toast('已取消追加');}
+function addCardsToDate(ids,date){return planAdd([{date:date,ids:ids}],'');}
+function applySet(setId,date){
+  var s=STATE.sets.find(function(x){return x.id===setId;});if(!s){toast('任务块不存在');return 0;}
+  var ids=(s.card_ids||[]).filter(function(id){return STATE.cards.some(function(c){return c.id===id&&!c.archived;});});
+  if(!ids.length){toast('这个任务块里的卡片都已不存在');return 0;}
+  return planAdd([{date:date,ids:ids}],'任务块「'+s.name+'」');
+}
+
+/* ============ 项目套组（单日 / 多日 list） ============ */
+function openBlockModal(){
+  ensureStateShape();
+  if($('blkName'))$('blkName').value='';
+  if($('blkDays'))$('blkDays').value=1;
+  if($('blkStart'))$('blkStart').value=CUR_DATE;
+  if($('blkPermanent'))$('blkPermanent').checked=false;
+  window.__blkSel=[];
+  renderBlockDays();renderBlockSaved();
+  $('blockModal').classList.add('on');
+}
+function dateAdd(base,n){
+  var p=String(base).split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+n);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function blockDayCount(){
+  var n=parseInt(($('blkDays')&&$('blkDays').value)||'1',10);
+  if(isNaN(n)||n<1)n=1;if(n>60)n=60;
+  return n;
+}
+function renderBlockDays(){
+  var el=$('blkDayList');if(!el)return;el.innerHTML='';
+  if(!STATE.sets.length){el.innerHTML='<div class="empty">还没有任务块。请先到「▦ 任务块」保存至少一个。</div>';return;}
+  var start=($('blkStart')&&$('blkStart').value)||CUR_DATE;
+  var n=blockDayCount();
+  var prev=window.__blkSel||[];
+  for(var i=0;i<n;i++){
+    var ds=dateAdd(start,i);
+    var row=document.createElement('div');row.className='block-day';
+    var lab=document.createElement('span');lab.className='d';lab.textContent='第 '+(i+1)+' 天 · '+ds.slice(5);row.appendChild(lab);
+    var sel=document.createElement('select');sel.setAttribute('data-i',i);
+    var o0=document.createElement('option');o0.value='';o0.textContent='（空白日子）';sel.appendChild(o0);
+    STATE.sets.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.appendChild(o);});
+    if(prev[i]!==undefined)sel.value=prev[i];
+    sel.onchange=function(){window.__blkSel=window.__blkSel||[];window.__blkSel[i]=this.value;};
+    row.appendChild(sel);
+    el.appendChild(row);
+  }
+  window.__blkSel=prev;
+}
+function renderBlockSaved(){
+  var el=$('blkSaved');if(!el)return;el.innerHTML='';
+  var perms=(STATE.blocks||[]).filter(function(b){return b.permanent;});
+  if(!perms.length){el.innerHTML='<div style="color:var(--faint);font-size:12px;">还没有保存永久项目套组模板。勾选下方「存为永久记忆项目套组模板」后应用即可保存。</div>';return;}
+  perms.forEach(function(b){
+    var item=document.createElement('div');item.className='set-item';
+    var t=document.createElement('div');t.className='t';
+    var bn=document.createElement('b');bn.textContent=b.name;t.appendChild(bn);
+    var sp=document.createElement('span');sp.textContent=b.days+' 天 · 起始 '+b.start;t.appendChild(sp);
+    item.appendChild(t);
+    var acts=document.createElement('div');acts.className='acts';
+    var use=document.createElement('button');use.textContent='从 '+fmtCN(CUR_DATE)+' 起应用';use.onclick=function(){applySavedBlock(b.id);};
+    var del=document.createElement('button');del.className='danger';del.textContent='删除';del.onclick=function(){deleteBlock(b.id);};
+    acts.appendChild(use);acts.appendChild(del);item.appendChild(acts);
+    el.appendChild(item);
+  });
+}
+function applyBlock(){
+  if(!STATE.sets.length){toast('请先保存至少一个任务块');return;}
+  var start=($('blkStart')&&$('blkStart').value)||CUR_DATE;
+  var n=blockDayCount();
+  var plan=[];
+  var sels=document.querySelectorAll('#blkDayList select');
+  Array.prototype.forEach.call(sels,function(sel){plan.push(sel.value?Number(sel.value):null);});
+  var entries=[],usedDays=0;
+  for(var i=0;i<n;i++){
+    var setId=plan[i];if(!setId)continue;
+    var s=STATE.sets.find(function(x){return x.id===setId;});if(!s)continue;
+    var ids=(s.card_ids||[]).filter(function(id){return STATE.cards.some(function(c){return c.id===id&&!c.archived;});});
+    if(!ids.length)continue;
+    entries.push({date:dateAdd(start,i),ids:ids});usedDays++;
+  }
+  var name=($('blkName').value||'').trim()||('项目套组 '+start);
+  if($('blkPermanent').checked){
+    STATE.blocks.push({id:newId(),name:name,start:start,days:n,plan:plan,permanent:true,created_at:new Date().toISOString()});
+    if(!persist())return;
+  }
+  window.__blkSel=[];
+  closeMask('blockModal');
+  if(!entries.length){toast('没有选择任何任务块（全是空白日子）');return;}
+  planAdd(entries,'项目套组「'+name+'」');
+  toast('已排 '+usedDays+' 天'+(usedDays<n?'（含 '+(n-usedDays)+' 个空白日子）':'')+'；之后可点日历单独增减某一天的卡片');
+}
+function applySavedBlock(id){
+  var b=STATE.blocks.find(function(x){return x.id===id;});if(!b){toast('项目套组不存在');return;}
+  var entries=[],used=0;
+  for(var i=0;i<b.days;i++){
+    var setId=b.plan[i];if(!setId)continue;
+    var s=STATE.sets.find(function(x){return x.id===setId;});if(!s)continue;
+    var ids=(s.card_ids||[]).filter(function(cid){return STATE.cards.some(function(c){return c.id===cid&&!c.archived;});});
+    if(!ids.length)continue;
+    entries.push({date:dateAdd(CUR_DATE,i),ids:ids});used++;
+  }
+  closeMask('blockModal');
+  if(!entries.length){toast('这个模板里没有可用的任务块');return;}
+  planAdd(entries,'项目套组「'+b.name+'」');
+  toast('从 '+fmtCN(CUR_DATE)+' 起排了 '+used+' 天');
+}
+function deleteBlock(id){
+  if(!confirm('确定删除这个项目套组模板吗？已排进日历的卡片不受影响。'))return;
+  STATE.blocks=STATE.blocks.filter(function(x){return x.id!==id;});
+  if(!persist())return;renderBlockSaved();toast('已删除');
+}
+
+/* ============ 随机安排（按当天状态匹配分级任务） ============ */
+function shuffle(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function randPick(arr,min,max){
+  var a=shuffle(arr);
+  var k=min+Math.floor(Math.random()*(max-min+1));
+  return a.slice(0,Math.min(k,a.length));
+}
+function openRandom(){
+  ensureStateShape();
+  $('rndMeta').textContent='目标日期：'+fmtCN(CUR_DATE);
+  RND_PICK=[];
+  $('rndResult').innerHTML='<div class="empty">先在上面选一个状态灯号，然后点「抽取任务」。</div>';
+  $('rndLegend').innerHTML='<div class="light-legend">'
+    +'<div class="row red"><b>红灯</b><span>出现<b>全部</b>红灯分级任务</span></div>'
+    +'<div class="row yellow"><b>黄灯</b><span>全部红灯任务 + 随机 <b>2-3 个</b>黄灯任务</span></div>'
+    +'<div class="row green"><b>绿灯</b><span>全部红灯任务 + 随机 <b>2-3 个</b>黄灯 + 随机 <b>3-4 个</b>绿灯任务</span></div>'
+    +'</div>';
+  renderRndStatus();
+  $('randomModal').classList.add('on');
+}
+function renderRndStatus(){
+  var el=$('rndStatus');if(!el)return;
+  var cur=getDayStatus(CUR_DATE);
+  var h='<span class="lab">今天的状态：</span>';
+  [['红灯','red'],['黄灯','yellow'],['绿灯','green']].forEach(function(p){
+    h+='<button type="button" class="'+(cur===p[0]?'on ':'')+p[1]+'" onclick="setDayStatus(\''+p[0]+'\');renderRndStatus();">'+p[0]+'</button>';
+  });
+  h+='<button class="btn ghost sm" onclick="rollRandom()">抽取任务</button>';
+  el.innerHTML=h;
+}
+function rollRandom(){
+  var st=getDayStatus(CUR_DATE);
+  if(!st){toast('请先选择今天的状态灯号');return;}
+  var pool=CARDS.filter(function(c){return c.permanent!==false;});
+  var reds=pool.filter(function(c){return c.level==='红灯';});
+  var yellows=pool.filter(function(c){return c.level==='黄灯';});
+  var greens=pool.filter(function(c){return c.level==='绿灯';});
+  var picked=reds.slice();
+  if(st==='黄灯'||st==='绿灯')picked=picked.concat(randPick(yellows,2,3));
+  if(st==='绿灯')picked=picked.concat(randPick(greens,3,4));
+  RND_PICK=picked.map(function(c){return c.id;});
+  var box=$('rndResult');
+  if(!RND_PICK.length){box.innerHTML='<div class="empty">卡片库里没有可用的永久卡片，先去「卡片库」建几张吧。</div>';return;}
+  var existing=todayLogs().map(function(l){return l.card_id;});
+  box.innerHTML='';
+  picked.forEach(function(c){
+    var dup=existing.indexOf(c.id)>=0;
+    var row=document.createElement('div');row.className='set-item';
+    var t=document.createElement('div');t.className='t';
+    var b=document.createElement('b');b.textContent=c.action;t.appendChild(b);
+    var sp=document.createElement('span');sp.textContent=c.level+(dup?' · 已在当天':'');t.appendChild(sp);
+    row.appendChild(t);box.appendChild(row);
+  });
+  var cnt={红灯:reds.length,黄灯:0,绿灯:0};
+  if(st==='黄灯'||st==='绿灯')cnt.黄灯=picked.filter(function(c){return c.level==='黄灯';}).length;
+  if(st==='绿灯')cnt.绿灯=picked.filter(function(c){return c.level==='绿灯';}).length;
+  toast(st+'：共抽到 '+picked.length+' 件（红灯 '+cnt.红灯+' · 黄灯 '+cnt.黄灯+' · 绿灯 '+cnt.绿灯+'）');
+}
+function confirmRandom(){
+  if(!RND_PICK.length){toast('请先抽取任务');return;}
+  closeMask('randomModal');
+  planAdd([{date:CUR_DATE,ids:RND_PICK}],'随机安排');
+}
+
 /* ============ 页签 ============ */
 function switchTab(w){
   CUR_TAB=w;
@@ -696,11 +1230,15 @@ function renderProgress(){
   var nx=CHAPTERS[ci+1];$('progNext').textContent=nx?('距「'+nx.name+'」还差 '+(nx.min-n)+' 件'):'已抵达终章';
 }
 
-/* ============ 今日 ============ */
-function todayLogs(){var t=today();return LOGS.filter(function(l){return l.log_date===t;});}
+/* ============ 今日 / 所选日期 ============ */
+function todayLogs(){var t=CUR_DATE;return LOGS.filter(function(l){return l.log_date===t;});}
 function renderToday(){
   var list=todayLogs(),area=$('todayArea');
-  if(!list.length){area.innerHTML='<div class="empty">今天还没有安排。点上面「从卡片库多选」，挑几件想做的事吧。</div>';}
+  var isToday=CUR_DATE===today();
+  var label=isToday?'今天':fmtCN(CUR_DATE);
+  if(!list.length){
+    area.innerHTML='<div class="empty">'+label+'还没有安排。点上面「从卡片库多选」「随机安排」「任务块」或「项目套组」，给这一天挑几件想做的事吧。</div>';
+  }
   else{
     var h='<div class="grid">';
     list.forEach(function(l){
@@ -708,6 +1246,7 @@ function renderToday(){
       var metas=[];if(l.mood)metas.push('☺ '+esc(l.mood));if(l.thought)metas.push('✎ 有思考');if(l.message)metas.push('✉ 有寄语');if(l.photo_data)metas.push('▣ 有照片');
       h+='<div class="card todo-card'+(l.done?' done':'')+'">'
         +(l.done?'<div class="stamp">'+fmtCN(l.done_at||l.log_date)+'<br>完成啦！</div>':'')
+        +'<button class="rm" title="从这一天移除" onclick="event.stopPropagation();removeLogFromDay('+l.id+')">✕</button>'
         +'<div class="chk'+(l.done?' on':'')+'" onclick="quickDone('+l.id+')">'+(l.done?'✓':'')+'</div>'
         +'<div class="todo-main" onclick="openLog('+l.id+')">'
         +'<div class="t">'+esc(c.action)+'</div>'
@@ -717,12 +1256,97 @@ function renderToday(){
     });
     area.innerHTML=h+'</div>';
   }
-  renderRecent();
+  renderDayStatus();renderCalendar();renderRecent();
+}
+/* --- 当天状态灯号 --- */
+var STATUS_DESC={红灯:'今天除生活与工作已无余力，守住本分就好。',黄灯:'今天还有一点余裕，但不多。',绿灯:'今天余裕很多，可以多接一些任务。'};
+function getDayStatus(d){return (STATE.dayStatus&&STATE.dayStatus[d||CUR_DATE])||'';}
+function setDayStatus(s){
+  ensureStateShape();
+  if(STATE.dayStatus[CUR_DATE]===s){delete STATE.dayStatus[CUR_DATE];}
+  else{STATE.dayStatus[CUR_DATE]=s;}
+  if(!persist())return;
+  renderDayStatus();renderCalendar();
+}
+function statusBtnsHTML(prefix){
+  var cur=getDayStatus(CUR_DATE);
+  var h='<span class="lab">当天状态：</span>';
+  [['红灯','red'],['黄灯','yellow'],['绿灯','green']].forEach(function(p){
+    h+='<button type="button" class="'+(cur===p[0]?'on ':'')+p[1]+'" onclick="setDayStatus(\''+p[0]+'\')">'+p[0]+'</button>';
+  });
+  h+='<span class="desc">'+(cur?esc(STATUS_DESC[cur]):'选一个灯号描述今天还剩多少余裕。')+' <a href="javascript:void(0)" onclick="openLightModal()">灯号含义</a></span>';
+  return h;
+}
+function renderDayStatus(){var el=$('dayStatusBar');if(el)el.innerHTML=statusBtnsHTML();}
+function openLightModal(){$('lightModal').classList.add('on');}
+
+/* --- 日历：点选日期可提前安排后面日子 --- */
+function ymOf(d){return String(d).slice(0,7);}
+function shiftMonth(ym,delta){
+  var p=ym.split('-'),y=+p[0],m=+p[1]-1+delta;
+  var dt=new Date(y,m,1);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
+}
+function selectDate(d){
+  CUR_DATE=d;CAL_YM=ymOf(d);
+  loadData();renderToday();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+/* 手绘风完成度标记：勾=全部完成或≥80%，叉=全部未完成，圈=部分完成 */
+function markSVG(kind){
+  if(kind==='check')return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 11.1C5 12.9 6.6 14.9 8 16.5C10.7 12.3 13.5 7.6 17.1 4.1" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round"/><path d="M4 11.9C5.5 13.5 6.9 15.2 8.3 16.1C11 12.2 13.3 8.1 16.6 5" fill="none" stroke="var(--green)" stroke-width="1.1" stroke-linecap="round" opacity=".55"/></svg>';
+  if(kind==='cross')return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 4.5C8 8.3 12.2 12.4 16 16.3" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/><path d="M16.2 4.3C12.3 8.3 8.1 12.2 4 16.2" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/><path d="M4.7 5.3C8.4 8.7 12 12.3 15.5 15.8" fill="none" stroke="var(--red)" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>';
+  return '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10.2 3.4C14.1 3.7 16.8 6.9 16.6 10.4C16.4 13.9 13.6 16.7 10.1 16.6C6.5 16.5 3.4 13.7 3.5 10.2C3.6 6.6 6.4 3.5 10.7 3.8" fill="none" stroke="var(--yellow)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+}
+function dayMark(arr){
+  if(!arr||!arr.length)return '';
+  var dn=arr.filter(function(l){return l.done;}).length;
+  if(dn===arr.length||(dn/arr.length)>=0.8)return 'check';
+  if(dn===0)return 'cross';
+  return 'circle';
+}
+function renderCalendar(){
+  var box=$('calBox');if(!box)return;
+  if(!CAL_YM)CAL_YM=ymOf(CUR_DATE);
+  var p=CAL_YM.split('-'),y=+p[0],m=+p[1];
+  var first=new Date(y,m-1,1),days=new Date(y,m,0).getDate();
+  var lead=(first.getDay()+6)%7; // 周一为首列
+  var byDate={};
+  LOGS.forEach(function(l){(byDate[l.log_date]=byDate[l.log_date]||[]).push(l);});
+  var t=today();
+  var h='<div class="cal-h"><button onclick="CAL_YM=shiftMonth(CAL_YM,-1);renderCalendar()">‹ 上月</button>'
+    +'<div class="m">'+y+' 年 '+m+' 月</div>'
+    +'<div><button onclick="CAL_YM=shiftMonth(CAL_YM,1);renderCalendar()">下月 ›</button> '
+    +'<button onclick="selectDate(today())">回到今天</button></div></div>';
+  h+='<div class="cal-week">'+['一','二','三','四','五','六','日'].map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>';
+  h+='<div class="cal-grid">';
+  for(var i=0;i<lead;i++)h+='<div class="cal-d out"></div>';
+  for(var d=1;d<=days;d++){
+    var ds=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    var arr=byDate[ds]||[];
+    var cls='cal-d'+(ds===t?' today':'')+(ds===CUR_DATE?' sel':'')+(arr.length?' has':'');
+    var st=getDayStatus(ds);
+    var mk=arr.length?markSVG(dayMark(arr)):'';
+    h+='<div class="'+cls+'" onclick="selectDate(\''+ds+'\')">'
+      +(st?'<span class="st '+({红灯:'red',黄灯:'yellow',绿灯:'green'}[st]||'')+'"></span>':'')
+      +'<div class="n">'+d+'</div><div class="mk">'+mk+'</div></div>';
+  }
+  h+='</div>';
+  h+='<div class="cal-legend">'
+    +'<span><span class="lg-box"></span>已安排</span>'
+    +'<span>'+markSVG('check')+'全部完成 / 完成 80% 以上</span>'
+    +'<span>'+markSVG('circle')+'完成了一部分</span>'
+    +'<span>'+markSVG('cross')+'全部未完成</span>'
+    +'<span><i style="background:var(--red)"></i>红灯日</span>'
+    +'<span><i style="background:var(--yellow)"></i>黄灯日</span>'
+    +'<span><i style="background:var(--green)"></i>绿灯日</span>'
+    +'<span>点选任意日期即可单独增减那一天的卡片</span></div>';
+  box.innerHTML=h;
 }
 function renderRecent(){
   var byDate={};
   LOGS.forEach(function(l){(byDate[l.log_date]=byDate[l.log_date]||[]).push(l);});
-  var dates=Object.keys(byDate).filter(function(d){return d!==today();}).sort().reverse().slice(0,7);
+  var dates=Object.keys(byDate).filter(function(d){return d!==CUR_DATE&&d<=today();}).sort().reverse().slice(0,7);
   if(!dates.length){$('recentArea').innerHTML='<div style="color:var(--faint);font-size:12px;">还没有历史打卡，从今天开始吧。</div>';return;}
   var h='';
   dates.forEach(function(d){
@@ -787,13 +1411,9 @@ function renderPickList(){
 }
 function confirmPick(){
   var ids=Object.keys(PICK_SET).filter(function(k){return PICK_SET[k];}).map(Number);
-  var existing=todayLogs().map(function(l){return l.card_id;});
-  var rows=ids.filter(function(id){return existing.indexOf(id)<0;});
-  if(!rows.length){closeMask('pickModal');toast('没有新选择');return;}
-  rows.forEach(function(id){STATE.logs.push({id:newId(),card_id:id,log_date:today(),done:false,done_at:null,mood:'',thought:'',message:'',photo_data:null,created_at:new Date().toISOString()});});
-  if(!persist()){return;}
-  closeMask('pickModal');toast('已加入 '+rows.length+' 件到今天');playFx('flyin');
-  loadData();renderAll();
+  if(!ids.length){closeMask('pickModal');toast('没有选择卡片');return;}
+  closeMask('pickModal');
+  planAdd([{date:CUR_DATE,ids:ids}],'多选');
 }
 
 /* ============ 卡片库 ============ */
@@ -826,11 +1446,16 @@ function renderCards(){
   $('cardArea').innerHTML=h;
 }
 function quickJoin(id){
-  var existing=todayLogs().map(function(l){return l.card_id;});
-  if(existing.indexOf(id)>=0){toast('今天已经在计划里啦');switchTab('today');return;}
-  STATE.logs.push({id:newId(),card_id:id,log_date:today(),done:false,done_at:null,mood:'',thought:'',message:'',photo_data:null,created_at:new Date().toISOString()});
-  if(!persist()){return;}
-  toast('已加入今天');playFx('flyin');loadData();renderAll();switchTab('today');
+  switchTab('today');
+  planAdd([{date:CUR_DATE,ids:[id]}],'加入 '+fmtCN(CUR_DATE));
+}
+function removeLogFromDay(logId){
+  if(!confirm('确定把这条从这一天移除吗？'))return;
+  var idx=STATE.logs.findIndex(function(x){return x.id===logId;});
+  if(idx<0)return;
+  STATE.logs.splice(idx,1);
+  if(!persist())return;
+  loadData();renderAll();toast('已从这一天移除');
 }
 function openCardEditor(id){
   EDIT_CARD_ID=id;var c=id?cardById(id):null;
@@ -857,9 +1482,9 @@ function saveCard(){
   }else{
     var id=newId();
     STATE.cards.push({id:id,card_no:CARDS.length+1,level:payload.level,direction:payload.direction,action:payload.action,standard:payload.standard,permanent:payload.permanent,archived:false,created_at:new Date().toISOString()});
-    // 未勾选永久库 → 直接作为今天的一次性计划
+    // 未勾选永久库 → 直接作为所选日期的一次性计划
     if(!payload.permanent){
-      STATE.logs.push({id:newId(),card_id:id,log_date:today(),done:false,done_at:null,mood:'',thought:'',message:'',photo_data:null,created_at:new Date().toISOString()});
+      STATE.logs.push({id:newId(),card_id:id,log_date:CUR_DATE,done:false,done_at:null,mood:'',thought:'',message:'',photo_data:null,created_at:new Date().toISOString()});
     }
   }
   if(!persist()){return;}
@@ -934,7 +1559,7 @@ function saveLog(){
   loadData();renderAll();
 }
 function deleteLog(){
-  if(!confirm('确定把这条从今天移除吗？'))return;
+  if(!confirm('确定把这条从这一天移除吗？'))return;
   var idx=STATE.logs.findIndex(function(x){return x.id===EDIT_LOG_ID;});
   if(idx>=0)STATE.logs.splice(idx,1);
   if(!persist()){return;}
@@ -991,6 +1616,7 @@ function openData(){
   var live=STATE.cards.filter(function(c){return !c.archived;});
   var perm=live.filter(function(c){return c.permanent!==false;}).length;
   $('dataStat').innerHTML='永久卡片 <b>'+perm+'</b> 张 · 单次计划 <b>'+(live.length-perm)+'</b> 张 · 打卡 <b>'+STATE.logs.length+'</b> 条 · 照片 <b>'+STATE.logs.filter(function(l){return l.photo_data;}).length+'</b> 张<br>本机占用约 <b>'+(size/1024).toFixed(1)+' KB</b> · 版本 <b>'+esc(STATE.mode||'local')+'</b>';
+  renderAutoBackups();
   $('dataModal').classList.add('on');
 }
 function exportData(){
@@ -1010,7 +1636,7 @@ function importData(){
       var st=JSON.parse(e.target.result);
       if(!st||!st.options||!Array.isArray(st.cards)||!Array.isArray(st.logs))throw new Error('文件格式不正确');
       if(!st.nextId)st.nextId=1;
-      STATE=st;
+      STATE=st;ensureStateShape();
       if(!persist())return;
       closeMask('dataModal');loadData();buildSelects();renderAll();
       toast('备份已导入');
@@ -1024,6 +1650,111 @@ function resetAll(){
   Adapter.clear();STATE=freshState(false);persist();
   closeMask('dataModal');loadData();buildSelects();renderAll();
   toast('已清空，可以从空白重新开始了');
+}
+
+/* ============ 版本更新公告（首次打开新版本自动推送一次） ============ */
+var APP_VERSION='2026-12-08b';
+var NEWS_VERSION=APP_VERSION;
+var NEWS_ITEMS=[
+  ['日历标记改版','日历不再用小圆点。<b>黑色圆角框</b>=当天已安排；框内下方的手绘标记表示完成度——<b>绿色打勾</b>=全部完成或完成 80% 以上、<b>黄色空心圈</b>=完成了一部分、<b>红色打叉</b>=全部未完成；右上角小色点仍是当天灯号，各标记互不遮挡。'],
+  ['任务块页面','原「套组」升级为<b>任务块</b>页：点主页「▦ 任务块」进入，上半部分选已有任务块（应用 / 选择编辑 / 删除），下半部分<b>直接起名字 + 勾选卡片</b>就能新建，不用再去多选里绕一圈。'],
+  ['项目套组','原「任务块」更名为<b>项目套组</b>：按时间跨度把任务块排进连续日子。单日 list 选一个任务块；多日 list 每天各选一个，可留空白日子；可存为永久记忆项目套组模板反复复用。'],
+  ['重复任务提醒','追加卡片时如果那天已经排过同一个任务，会弹窗提醒「已存在 N 轮」，可选<b>不追加</b>或<b>全部追加</b>。追加的每一轮<b>各自独立结算</b>（单独打勾、单独记录心情与照片），数量不限；多日追加会逐日逐项提醒。'],
+  ['单日单独增减','排好之后，点日历上任意一天，就能单独给那天增加卡片（多选 / 任务块 / 项目套组 / 随机安排），或点卡片右上角 ✕ 移除单条。'],
+  ['随机安排','按钮文案改为「start」。规则不变：红灯=全部红灯分级任务；黄灯再加 2-3 个黄灯；绿灯再加 3-4 个绿灯。'],
+  ['存档安全','版本更新<b>不会覆盖</b>你的存档（数据存在本机浏览器里）。为防万一，每次升级前系统会自动在本机留一份升级前备份（最多 3 份），可在「存档」里查看或一键恢复。']
+];
+function openNews(){
+  var el=$('newsList');if(!el)return;
+  el.innerHTML=NEWS_ITEMS.map(function(it){return '<li><b>'+it[0]+'</b>：'+it[1]+'</li>';}).join('');
+  var nb=$('newsBackup');
+  if(nb){
+    if((STATE.meta||{}).autoBackupKey){
+      nb.style.display='block';
+      nb.innerHTML='✦ 升级前的存档已自动备份在本机。 <button class="btn ghost sm" onclick="exportData()">顺手下载一份备份</button>';
+    }else{nb.style.display='none';nb.innerHTML='';}
+  }
+  $('newsModal').classList.add('on');
+}
+function closeNews(){
+  closeMask('newsModal');
+  try{STATE.meta=STATE.meta||{};STATE.meta.newsSeen=NEWS_VERSION;persist();}catch(e){}
+}
+function maybeShowNews(){
+  try{
+    ensureStateShape();
+    if((STATE.meta||{}).newsSeen===NEWS_VERSION)return;
+    setTimeout(openNews,600);
+  }catch(e){}
+}
+/* --- 升级前自动备份：数据存在本机，升级不会覆盖；这里只是多留一份保险 --- */
+var AUTOBAK_PREFIX='fyj_autobackup_';
+function autoBackupOnUpgrade(){
+  try{
+    ensureStateShape();
+    if(STATE.meta.appVersion===APP_VERSION)return false;
+    var hasData=(STATE.cards&&STATE.cards.length)||(STATE.logs&&STATE.logs.length);
+    var key=AUTOBAK_PREFIX+Date.now();
+    if(hasData)localStorage.setItem(key,JSON.stringify(STATE));
+    var keys=[];
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(AUTOBAK_PREFIX)===0)keys.push(k);}
+    keys.sort();
+    while(keys.length>3){try{localStorage.removeItem(keys.shift());}catch(e){}}
+    STATE.meta.appVersion=APP_VERSION;
+    STATE.meta.autoBackupKey=hasData?key:'';
+    persist();
+    return hasData;
+  }catch(e){return false;}
+}
+function listAutoBackups(){
+  var keys=[];
+  try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(AUTOBAK_PREFIX)===0)keys.push(k);}}catch(e){}
+  return keys.sort().reverse();
+}
+function renderAutoBackups(){
+  var el=$('autoBackupList');if(!el)return;
+  var keys=listAutoBackups();
+  if(!keys.length){el.innerHTML='<div style="color:var(--faint);font-size:12px;">还没有自动备份。下次版本更新前会自动留一份。</div>';return;}
+  el.innerHTML='';
+  keys.forEach(function(k){
+    var ts=Number(k.slice(AUTOBAK_PREFIX.length))||0;
+    var d=ts?new Date(ts):null;
+    var label=d?(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')):k;
+    var info='';
+    try{var st=JSON.parse(localStorage.getItem(k));info=' · 卡片 '+(st.cards||[]).length+' / 打卡 '+(st.logs||[]).length;}catch(e){}
+    var item=document.createElement('div');item.className='set-item';
+    var t=document.createElement('div');t.className='t';
+    var b=document.createElement('b');b.textContent=label;t.appendChild(b);
+    var sp=document.createElement('span');sp.textContent=info.replace(' · ','');t.appendChild(sp);
+    item.appendChild(t);
+    var acts=document.createElement('div');acts.className='acts';
+    var dl=document.createElement('button');dl.textContent='下载';dl.onclick=function(){downloadAutoBackup(k);};
+    var rs=document.createElement('button');rs.textContent='恢复这份';rs.onclick=function(){restoreAutoBackup(k);};
+    acts.appendChild(dl);acts.appendChild(rs);item.appendChild(acts);
+    el.appendChild(item);
+  });
+}
+function downloadAutoBackup(key){
+  try{
+    var raw=localStorage.getItem(key);if(!raw){toast('这份备份已不存在');return;}
+    var blob=new Blob([raw],{type:'application/json'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='五年之旅-自动备份-'+today()+'.json';document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},500);
+    toast('备份已下载');
+  }catch(e){toast('下载失败：'+(e&&e.message||e));}
+}
+function restoreAutoBackup(key){
+  if(!confirm('确定用这份自动备份覆盖当前存档吗？当前数据会被替换。'))return;
+  try{
+    var st=JSON.parse(localStorage.getItem(key));
+    if(!st||!st.options||!Array.isArray(st.cards)||!Array.isArray(st.logs)){toast('备份格式不正确');return;}
+    if(!st.nextId)st.nextId=1;
+    STATE=st;ensureStateShape();
+    if(!persist())return;
+    loadData();buildSelects();renderAll();
+    closeMask('dataModal');toast('已恢复到这份备份');
+  }catch(e){toast('恢复失败：'+(e&&e.message||e));}
 }
 
 /* ============ 全局渲染 ============ */
@@ -1203,7 +1934,7 @@ document.addEventListener('touchstart',autoStartBgm);
 /* ===== PWA: 离线缓存（仅 http/https 下注册，file:// 静默跳过） ===== */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.protocol==='http:')){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js?v=4',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'}).then(function(reg){
       reg.update().catch(function(){});
       // 新版本激活后自动重载一次（session 标记防止循环刷新）
       navigator.serviceWorker.addEventListener('message',function(ev){
