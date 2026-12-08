@@ -1,5 +1,5 @@
 /* A Five-Year Journey · 离线缓存 Service Worker (v4：文档网络优先，修复更新不生效) */
-var CACHE = 'five-year-journey-v5';
+var CACHE = 'five-year-journey-v6';
 var ASSETS = [
   './', './index.html', './preset.html', './blank.html',
   './manifest-preset.webmanifest', './manifest-blank.webmanifest',
