@@ -394,7 +394,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
       <div id="todayArea"></div>
       <div class="cal" id="calBox"></div>
       <div class="panel" style="margin-top:18px;">
-        <h3><span class="ic">◷</span> 最近打卡</h3>
+        <h3><span class="ic">◷</span> 最近打卡记录</h3>
         <div id="recentArea"></div>
       </div>
     </section>
@@ -644,16 +644,14 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
   </div>
 </div>
 
-<!-- 版本更新公告弹窗（两版共用） -->
+<!-- 版本更新公告弹窗（两版共用外壳，内容按版本分化） -->
 <div class="mask" id="newsModal">
   <div class="box wide">
-    <div class="box-h"><div><h2 class="serif">✦ 本次更新内容</h2><div class="meta" id="newsMeta">五年自由之旅 · 新版本</div></div><button class="x" onclick="closeNews()">×</button></div>
-    <div class="box-b">
+    
+    <div class="box-h"><div><h2 class="serif">✦ 怎么用这本手账</h2><div class="meta" id="newsMeta">约 1 分钟看完</div></div><button class="x" onclick="closeNews()">×</button></div>    <div class="box-b">
       <div class="hint" id="newsBackup" style="margin-bottom:10px;display:none;"></div>
-      <div class="guide-box" style="margin:0;">
-        <ol class="guide-ol" id="newsList"></ol>
-      </div>
-    </div>
+      
+      <div class="guide-box" style="margin:0;"><ol class="guide-ol" id="newsList"></ol></div>    </div>
     <div class="box-f"><button class="btn" onclick="closeNews()">知道了</button></div>
   </div>
 </div>
@@ -1696,30 +1694,35 @@ function resetAll(){
 }
 
 /* ============ 版本更新公告（首次打开新版本自动推送一次） ============ */
-var APP_VERSION='2026-12-08c';
+var APP_VERSION='2026-12-08d';
 var NEWS_VERSION=APP_VERSION;
+var NEWS_DATE_CN='2026年12月08日';
+
 var NEWS_ITEMS=[
-  ['日历怎么看','主页最下方就是日历。<b>黑色圆角框</b>表示那天有安排；框里的手绘标记要等当天 <b>23:59:59</b> 之后才出现——<b>绿勾</b>=全部做完或做完 80% 以上、<b>黄圈</b>=做了一部分、<b>红叉</b>=一件都没做；右上角的小色点是那天的状态灯号。点任意一天可以提前给后面的日子排卡片，点「回到今天」回到当天。'],
-  ['怎么给某一天加卡片','先点日历上想安排的那天（或直接用今天），然后任选一种方式：① 点「＋ 从卡片库多选」，勾好后确认；② 点「▦ 任务块」，在已有任务块里点「应用到」；③ 点「▤ 项目套组」，按天数一次排好几天；④ 点「🎲 随机安排」，选灯号 → 抽取任务 → 点 <b>start</b>。'],
-  ['任务块怎么建','点主页「▦ 任务块」→ 在下方输入名字 → 在卡片列表里勾选（可用搜索、分级、大方向筛选）→ 点「保存任务块」。想改已有的：在上方列表点「编辑」，改名或改勾选后保存；想删掉点「删除」。'],
-  ['项目套组怎么用','点「▤ 项目套组」→ 填名称、起始日期、天数 → 给每一天选一个任务块（可以留「空白日子」不选）→ 点「应用到这些日子」。勾选「存为永久记忆项目套组模板」后，以后在下方列表点「从 … 起应用」就能一键复用。'],
-  ['遇到重复任务怎么办','追加时如果那天已经有同一个任务，会弹出提醒，逐项列出「日期 · 已存在 N 轮」。想再排一轮就点「全部追加」（每一轮单独打勾、单独记录心情和照片，次数不限）；不想重复就点「不追加重复项」；暂时不决定就点「取消」。'],
-  ['怎么单独调整某一天','点日历上的那一天，然后用上面的按钮给它加卡片；想删掉其中一条，点那张卡片右上角的 ✕ 即可。'],
-  ['当天的任务怎么排','每天的任务会自动按<b>红灯 → 黄灯 → 绿灯</b>排列，同一分级里按添加的先后排；被你打勾完成的会自动移到当天所有任务的最后面。'],
-  ['顶部显示的是什么','顶部进度条显示的是<b>所选日期当天</b>的完成情况（已完成几件 / 共几件、百分比）。日期和星期会跟着你点选的日期一起变；如果看的不是今天，旁边会出现「返回今天」按钮，点一下切回当天。'],
-  ['存档','数据只存在这台设备上。点右上「存档」可以导出备份、导入备份；每次版本更新前，系统还会自动留一份升级前的备份（最多 3 份），在「存档」里可以下载或一键恢复。']
+  ['先定方向','点「开始设定」，新建第一张卡片——选分级（红/黄/绿）、挑一个大方向。方向不够用？点「＋ 自定义」或在卡片库「⚑ 管理方向」里添加你自己的标签。'],
+  ['永久还是单次','新建卡片时左下角默认勾选「永久加入卡片库」——会存入库可反复使用；取消勾选则只作为当天的一次性计划，完成后不留库。'],
+  ['先看今天的状态','主页状态栏选一个灯号，它描述的是你当天还剩多少余裕（时间/精力/注意力/情绪）——<b>红灯</b>=除生活工作已无余力、<b>黄灯</b>=还有一点但不多、<b>绿灯</b>=余裕很多。点「灯号含义」看详解。'],
+  ['用日历提前安排','主页最下方是日历，点选任意日期就能给后面日子排卡片；<b>黑色圆角框</b>表示已安排，右上角小色点是当天灯号。「最近打卡记录」在日历下方。'],
+  ['任务块与项目套组','点「▦ 任务块」进入，可以直接选已有任务块，或起名字 + 勾卡片新建一个，一键应用到任意日期；「▤ 项目套组」按天数把任务块排进连续日子（单日 list 选一个任务块、多日 list 每天各选一个，允许留空白日子），还能存为永久模板反复复用。'],
+  ['重复也不怕','追加时如果那天已经排过同一个任务，会弹窗提醒「已存在 N 轮」，可选不追加或全部追加；追加的每一轮各自独立结算。排好后点日历任意一天，就能单独给那天增减卡片。'],
+  ['随机安排','不想自己挑时点「🎲 随机安排」，选好当天灯号后自动抽任务。'],
+  ['做到就盖戳','点当天的卡片勾选完成，它会变透明粉并盖上日期印章。'],
+  ['回头看旅途','「人生旅途」页有心情 Top3、关键词云、写给自己的话，以及日/周/月/季/年回顾——不为批判，只看你走到了哪里。'],
+  ['背景音乐','点右上「♪ 音乐」可暂停、调音量，或换成你自己的本地音乐。'],
+  ['记得备份','所有数据只存在你这台设备的浏览器里。定期点右上「存档 → 导出备份」保存 JSON，换设备时导入即可。']
 ];
 function openNews(){
-  var el=$('newsList');if(!el)return;
-  el.innerHTML=NEWS_ITEMS.map(function(it){return '<li><b>'+it[0]+'</b>：'+it[1]+'</li>';}).join('');
-  var nb=$('newsBackup');
+  
+    var el=$('newsList');
+  if(el)el.innerHTML=NEWS_ITEMS.map(function(it){return '<li><b>'+it[0]+'</b>：'+it[1]+'</li>';}).join('');
+      var nb=$('newsBackup');
   if(nb){
     if((STATE.meta||{}).autoBackupKey){
       nb.style.display='block';
       nb.innerHTML='✦ 升级前的存档已自动备份在本机。 <button class="btn ghost sm" onclick="exportData()">顺手下载一份备份</button>';
     }else{nb.style.display='none';nb.innerHTML='';}
   }
-  $('newsModal').classList.add('on');
+    $('newsModal').classList.add('on');
 }
 function closeNews(){
   closeMask('newsModal');
@@ -1979,7 +1982,7 @@ document.addEventListener('touchstart',autoStartBgm);
 /* ===== PWA: 离线缓存（仅 http/https 下注册，file:// 静默跳过） ===== */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.protocol==='http:')){
   window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js?v=5',{updateViaCache:'none'}).then(function(reg){
+    navigator.serviceWorker.register('./sw.js?v=6',{updateViaCache:'none'}).then(function(reg){
       reg.update().catch(function(){});
       // 新版本激活后自动重载一次（session 标记防止循环刷新）
       navigator.serviceWorker.addEventListener('message',function(ev){
