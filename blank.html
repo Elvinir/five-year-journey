@@ -322,7 +322,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
         <li><b>先定方向</b>：点「开始设定」，新建第一张卡片——选分级（红/黄/绿）、挑一个大方向。方向不够用？点「＋ 自定义」或在卡片库「⚑ 管理方向」里添加你自己的标签。</li>
         <li><b>永久还是单次</b>：新建卡片时左下角默认勾选「永久加入卡片库」——会存入库可反复使用；取消勾选则只作为当天的一次性计划，完成后不留库。</li>
         <li><b>先看今天的状态</b>：主页状态栏选一个灯号，它描述的是你<b>当天</b>还剩多少余裕（时间/精力/注意力/情绪）——红灯=除生活工作已无余力、黄灯=还有一点但不多、绿灯=余裕很多。点「灯号含义」看详解。</li>
-        <li><b>用日历提前安排</b>：主页最下方是日历，点选任意日期就能给后面日子排卡片；<b>黑色圆角框</b>表示已安排，框内手绘标记表示完成度（绿勾=全部完成或 80% 以上、黄圈=完成一部分、红叉=全部未完成），右上角小色点是当天灯号。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方。</li>
+        <li><b>用日历提前安排</b>：主页最下方是日历，点选任意日期就能给后面日子排卡片；<b>黑色圆角框</b>表示已安排，框内的手绘标记要等当天 23:59:59 之后才结算显示（绿勾=全部完成或 80% 以上、黄圈=完成一部分、红叉=全部未完成），右上角小色点是当天灯号。点选日期后上方的日期与星期会同步变化，看的不是今天时旁边会出现「返回今天」。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方。</li>
         <li><b>任务块与项目套组</b>：点「▦ 任务块」进入，可以直接选已有任务块，或起名字+勾卡片新建一个，一键应用到任意日期；「▤ 项目套组」按天数把任务块排进连续日子（单日 list 选一个任务块、多日 list 每天各选一个，允许留空白日子），还能存为永久模板反复复用。</li>
         <li><b>重复也不怕</b>：追加时如果那天已经排过同一个任务，会弹窗提醒「已存在 N 轮」，可选不追加或全部追加；追加的每一轮各自独立结算。排好后点日历任意一天，就能单独给那天增减卡片。</li>
         <li><b>随机安排</b>：不想自己挑时点「🎲 随机安排」，选好当天灯号后自动抽任务——红灯给全部红灯任务，黄灯再加 2-3 个黄灯，绿灯再加 3-4 个绿灯；抽完点「start」加入所选日期。</li>
@@ -356,11 +356,11 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
     </div>
     <div class="progress-wrap">
       <div class="prog-top">
-        <span><span class="n" id="statCount">0</span> / <span id="statTotal">0</span> 件已珍藏</span>
-        <span class="chapter-chip" id="chapterChip">第一章 · 启程</span>
+        <span id="progDayLabel">今天完成情况</span>
+        <span style="margin-left:auto;"><span class="n" id="statCount">0</span> / <span id="statTotal">0</span> 件</span>
       </div>
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="prog-label"><span id="progPct">0%</span><span id="progNext"></span></div>
+      <div class="prog-label"><span id="progPct">0%</span></div>
     </div>
     <div class="nav-inner" style="padding-top:0;padding-bottom:8px;">
       <nav class="tabs" style="margin:0 auto;">
@@ -378,7 +378,10 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
         <div class="sub">按此刻的状态，从卡片库里挑几件想做的事；做到就轻轻勾上。</div>
       </div>
       <div class="today-bar">
-        <div class="date serif" id="todayDate"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="date serif" id="todayDate"></div>
+          <button class="btn ghost sm" id="backTodayBtn" style="display:none;" onclick="selectDate(today())">返回今天</button>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn ghost sm" onclick="openPick()">＋ 从卡片库多选</button>
           <button class="btn ghost sm" onclick="openRandom()">🎲 随机安排</button>
@@ -683,12 +686,12 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(251,248,240,.94);ba
           <li><b>自定义方向</b>：大方向不够用时，点编辑框里的「＋ 自定义」，或在卡片库点「⚑ 管理方向」添加/删除标签。默认方向不可删，自定义方向在没有卡片使用时可删。</li>
           <li><b>卡片库管理</b>：卡片库里的永久卡片随时可「编辑」修改内容或「删除」；删除后历史打卡记录仍会保留。一次性计划不进卡片库，完成后从当天列表移除即可。</li>
           <li><b>当天状态灯号</b>：主页状态栏的红/黄/绿灯描述的是你<b>当天</b>的整体状态（时间、精力、注意力、情绪），不是给任务打分。<b>红灯</b>=除生活与工作已无余力再接其他任务；<b>黄灯</b>=还有一点余裕但不多；<b>绿灯</b>=余裕很多可以多做点。点状态栏的「灯号含义」可随时查看。</li>
-          <li><b>日历排期</b>：主页最下方是日历，点选任意日期即可提前安排后面日子的卡片。<b>黑色圆角框</b>=当天已安排；框内下方的手绘标记表示完成度——<b>绿色打勾</b>=全部完成或完成 80% 以上、<b>黄色空心圈</b>=完成了一部分、<b>红色打叉</b>=全部未完成；右上角小色点是当天灯号。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方显示。点「回到今天」可快速返回。</li>
+          <li><b>日历排期</b>：主页最下方是日历，点选任意日期即可提前安排后面日子的卡片。<b>黑色圆角框</b>=那天已安排；框内下方的手绘标记在当天 <b>23:59:59</b> 之后才结算显示——<b>绿色打勾</b>=全部完成或完成 80% 以上、<b>黄色空心圈</b>=完成了一部分、<b>红色打叉</b>=全部未完成；右上角小色点是当天灯号。点选日期后，上方的日期与星期会同步跟着变；看的不是今天时，日期右边会出现「返回今天」按钮。当天有卡片时日历自动往下顺移，「最近打卡」在日历下方显示。</li>
           <li><b>任务块</b>：把常一起做的卡片打包成一个任务块并自定义命名，之后一键应用到任意日期。点主页「▦ 任务块」进入：上半部分是<b>已有任务块</b>（可应用到所选日期、选择/编辑、删除），下半部分直接<b>起名字 + 勾选卡片</b>后点「保存任务块」就能新建。</li>
           <li><b>项目套组</b>：按时间跨度把任务块排进连续日子。<b>单日 list</b>：天数填 1，选一个任务块，用在起始日当天；<b>多日 list</b>：填天数后每天各选一个任务块，作用于从起始日起的连续日子（含当天），可以留空作为<b>空白日子</b>。勾选「存为永久记忆项目套组模板」后可反复一键复用。</li>
           <li><b>随机安排</b>：点「🎲 随机安排」，先选当天灯号再点「抽取任务」——<b>红灯</b>出现全部红灯分级任务；<b>黄灯</b>额外随机出现 2-3 个黄灯任务；<b>绿灯</b>再额外随机出现 3-4 个绿灯任务。抽完点「start」即加入所选日期。</li>
           <li><b>重复任务与单日增减</b>：追加卡片时如果该任务在那天已经排过，会弹窗提醒「已存在 N 轮」，你可以选<b>不追加</b>或<b>全部追加</b>；追加的每一轮都<b>各自独立结算</b>（单独打勾、单独记录），数量不限。多日追加会逐日逐项提醒。排好之后，点日历上任意一天，就能单独给那天<b>增加卡片</b>（多选/任务块/项目套组/随机安排）或点卡片右上角 ✕ <b>移除单条</b>。</li>
-          <li><b>每日打卡与记录</b>：勾选完成会变透明粉并盖日期印章；点开卡片可选择心情、写下思考和寄语，还能添加照片（自动压缩后存在本机）。</li>
+          <li><b>每日打卡与记录</b>：勾选完成会变透明粉并盖日期印章；点开卡片可选择心情、写下思考和寄语，还能添加照片（自动压缩后存在本机）。每天的任务自动按<b>红灯→黄灯→绿灯</b>排列，同一分级按添加先后；打勾完成的会自动移到当天所有任务的最后面。顶部进度条显示的是所选日期当天的完成情况。</li>
           <li><b>触发动画</b>：完成打卡会飘落花瓣、新建卡片会冒出小芽、加入当天有滑入提示、跨章节有横幅庆祝。都是事件触发的短暂动画，播完自动消失，不会常驻屏幕中央。</li>
           <li><b>背景音乐</b>：默认播放一段轻缓纯音乐（浏览器实时合成、无需联网）；点顶部「♪ 音乐」可暂停/播放、调音量，或「换成我的音乐」选本地音频，自定义音乐只存本机。</li>
           <li><b>数据备份</b>：点「存档 → 导出备份」保存 JSON 文件。清理浏览器数据会清空记录，请定期备份；换设备时用「导入备份」恢复。</li>
@@ -803,7 +806,6 @@ function enterApp(){
   maybeShowNews();
 }
 function bootApp(){
-  $('todayDate').innerHTML=today()+'<small>'+['周日','周一','周二','周三','周四','周五','周六'][new Date().getDay()]+'</small>';
   loadData();buildSelects();renderAll();
 }
 function loadData(){
@@ -963,7 +965,7 @@ function renderSetList(){
     item.appendChild(t);
     var acts=document.createElement('div');acts.className='acts';
     var apply=document.createElement('button');apply.textContent='应用到 '+fmtCN(CUR_DATE);apply.onclick=function(){applySet(s.id,CUR_DATE);};
-    var edit=document.createElement('button');edit.textContent='选择 / 编辑';edit.onclick=function(){editSet(s.id);};
+    var edit=document.createElement('button');edit.textContent='编辑';edit.onclick=function(){editSet(s.id);};
     var del=document.createElement('button');del.className='danger';del.textContent='删除';del.onclick=function(){deleteSet(s.id);};
     acts.appendChild(apply);acts.appendChild(edit);acts.appendChild(del);
     item.appendChild(acts);
@@ -1221,19 +1223,50 @@ function cardById(id){return (STATE.cards||[]).find(function(c){return c.id===id
 function doneLogs(){return LOGS.filter(function(l){return l.done;});}
 function currentChapterIndex(){var n=doneLogs().length,ci=0;for(var i=0;i<CHAPTERS.length;i++){if(n>=CHAPTERS[i].min)ci=i;}return ci;}
 function renderProgress(){
-  var total=CARDS.length,n=doneLogs().length;
+  var list=todayLogs();
+  var total=list.length,n=list.filter(function(l){return l.done;}).length;
   $('statTotal').textContent=total;$('statCount').textContent=n;
-  var pct=total?Math.min(100,Math.round(n/total*100)):0;
+  var pct=total?Math.round(n/total*100):0;
   $('progressFill').style.width=pct+'%';$('progPct').textContent=pct+'%';
-  var ci=currentChapterIndex();
-  $('chapterChip').textContent=CHAPTERS[ci].name;
-  var nx=CHAPTERS[ci+1];$('progNext').textContent=nx?('距「'+nx.name+'」还差 '+(nx.min-n)+' 件'):'已抵达终章';
+  var lab=$('progDayLabel');
+  if(lab)lab.textContent=(CUR_DATE===today()?'今天':fmtCN(CUR_DATE))+'完成情况';
 }
 
 /* ============ 今日 / 所选日期 ============ */
 function todayLogs(){var t=CUR_DATE;return LOGS.filter(function(l){return l.log_date===t;});}
+/* --- 页头日期：随所选日期同步；非当天时出现「返回今天」 --- */
+function renderDateHeader(){
+  var el=$('todayDate');if(!el)return;
+  var p=String(CUR_DATE).split('-');
+  var dt=new Date(+p[0],+p[1]-1,+p[2]);
+  var wd=['周日','周一','周二','周三','周四','周五','周六'][dt.getDay()];
+  var isToday=CUR_DATE===today();
+  el.innerHTML=esc(CUR_DATE)+'<small>'+wd+(isToday?'':' · 非今天')+'</small>';
+  var btn=$('backTodayBtn');
+  if(btn)btn.style.display=isToday?'none':'inline-block';
+}
+/* --- 当天任务排序：未完成在前；按分级 红→黄→绿；同级按添加时间 --- */
+function levelRank(c){
+  var i=LEVELS.indexOf(c&&c.level);
+  return i<0?99:i;
+}
+function logTime(l){
+  var t=l.created_at?Date.parse(l.created_at):0;
+  if(!t||isNaN(t))t=0;
+  return t;
+}
+function sortDayLogs(list){
+  return list.slice().sort(function(a,b){
+    if(!!a.done!==!!b.done)return a.done?1:-1;           // 已完成沉底
+    var ra=levelRank(cardById(a.card_id)),rb=levelRank(cardById(b.card_id));
+    if(ra!==rb)return ra-rb;                              // 红→黄→绿
+    var ta=logTime(a),tb=logTime(b);
+    if(ta!==tb)return ta-tb;                              // 同级按添加先后
+    return (a.id||0)-(b.id||0);
+  });
+}
 function renderToday(){
-  var list=todayLogs(),area=$('todayArea');
+  var list=sortDayLogs(todayLogs()),area=$('todayArea');
   var isToday=CUR_DATE===today();
   var label=isToday?'今天':fmtCN(CUR_DATE);
   if(!list.length){
@@ -1256,7 +1289,7 @@ function renderToday(){
     });
     area.innerHTML=h+'</div>';
   }
-  renderDayStatus();renderCalendar();renderRecent();
+  renderDateHeader();renderDayStatus();renderCalendar();renderRecent();
 }
 /* --- 当天状态灯号 --- */
 var STATUS_DESC={红灯:'今天除生活与工作已无余力，守住本分就好。',黄灯:'今天还有一点余裕，但不多。',绿灯:'今天余裕很多，可以多接一些任务。'};
@@ -1289,7 +1322,7 @@ function shiftMonth(ym,delta){
 }
 function selectDate(d){
   CUR_DATE=d;CAL_YM=ymOf(d);
-  loadData();renderToday();
+  loadData();renderProgress();renderToday();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 /* 手绘风完成度标记：勾=全部完成或≥80%，叉=全部未完成，圈=部分完成 */
@@ -1304,6 +1337,15 @@ function dayMark(arr){
   if(dn===arr.length||(dn/arr.length)>=0.8)return 'check';
   if(dn===0)return 'cross';
   return 'circle';
+}
+/* 标记结算时间：当天 23:59:59 之后才结算；未到点（含今天进行中与未来日期）不显示勾/圈/叉 */
+function daySettled(ds){
+  var t=today();
+  if(ds<t)return true;
+  if(ds>t)return false;
+  var p=t.split('-');
+  var end=new Date(+p[0],+p[1]-1,+p[2],23,59,59,999);
+  return new Date().getTime()>=end.getTime();
 }
 function renderCalendar(){
   var box=$('calBox');if(!box)return;
@@ -1326,7 +1368,7 @@ function renderCalendar(){
     var arr=byDate[ds]||[];
     var cls='cal-d'+(ds===t?' today':'')+(ds===CUR_DATE?' sel':'')+(arr.length?' has':'');
     var st=getDayStatus(ds);
-    var mk=arr.length?markSVG(dayMark(arr)):'';
+    var mk=(arr.length&&daySettled(ds))?markSVG(dayMark(arr)):'';
     h+='<div class="'+cls+'" onclick="selectDate(\''+ds+'\')">'
       +(st?'<span class="st '+({红灯:'red',黄灯:'yellow',绿灯:'green'}[st]||'')+'"></span>':'')
       +'<div class="n">'+d+'</div><div class="mk">'+mk+'</div></div>';
@@ -1340,6 +1382,7 @@ function renderCalendar(){
     +'<span><i style="background:var(--red)"></i>红灯日</span>'
     +'<span><i style="background:var(--yellow)"></i>黄灯日</span>'
     +'<span><i style="background:var(--green)"></i>绿灯日</span>'
+    +'<span>勾/圈/叉在当天 23:59:59 结算后才显示</span>'
     +'<span>点选任意日期即可单独增减那一天的卡片</span></div>';
   box.innerHTML=h;
 }
@@ -1653,16 +1696,18 @@ function resetAll(){
 }
 
 /* ============ 版本更新公告（首次打开新版本自动推送一次） ============ */
-var APP_VERSION='2026-12-08b';
+var APP_VERSION='2026-12-08c';
 var NEWS_VERSION=APP_VERSION;
 var NEWS_ITEMS=[
-  ['日历标记改版','日历不再用小圆点。<b>黑色圆角框</b>=当天已安排；框内下方的手绘标记表示完成度——<b>绿色打勾</b>=全部完成或完成 80% 以上、<b>黄色空心圈</b>=完成了一部分、<b>红色打叉</b>=全部未完成；右上角小色点仍是当天灯号，各标记互不遮挡。'],
-  ['任务块页面','原「套组」升级为<b>任务块</b>页：点主页「▦ 任务块」进入，上半部分选已有任务块（应用 / 选择编辑 / 删除），下半部分<b>直接起名字 + 勾选卡片</b>就能新建，不用再去多选里绕一圈。'],
-  ['项目套组','原「任务块」更名为<b>项目套组</b>：按时间跨度把任务块排进连续日子。单日 list 选一个任务块；多日 list 每天各选一个，可留空白日子；可存为永久记忆项目套组模板反复复用。'],
-  ['重复任务提醒','追加卡片时如果那天已经排过同一个任务，会弹窗提醒「已存在 N 轮」，可选<b>不追加</b>或<b>全部追加</b>。追加的每一轮<b>各自独立结算</b>（单独打勾、单独记录心情与照片），数量不限；多日追加会逐日逐项提醒。'],
-  ['单日单独增减','排好之后，点日历上任意一天，就能单独给那天增加卡片（多选 / 任务块 / 项目套组 / 随机安排），或点卡片右上角 ✕ 移除单条。'],
-  ['随机安排','按钮文案改为「start」。规则不变：红灯=全部红灯分级任务；黄灯再加 2-3 个黄灯；绿灯再加 3-4 个绿灯。'],
-  ['存档安全','版本更新<b>不会覆盖</b>你的存档（数据存在本机浏览器里）。为防万一，每次升级前系统会自动在本机留一份升级前备份（最多 3 份），可在「存档」里查看或一键恢复。']
+  ['日历怎么看','主页最下方就是日历。<b>黑色圆角框</b>表示那天有安排；框里的手绘标记要等当天 <b>23:59:59</b> 之后才出现——<b>绿勾</b>=全部做完或做完 80% 以上、<b>黄圈</b>=做了一部分、<b>红叉</b>=一件都没做；右上角的小色点是那天的状态灯号。点任意一天可以提前给后面的日子排卡片，点「回到今天」回到当天。'],
+  ['怎么给某一天加卡片','先点日历上想安排的那天（或直接用今天），然后任选一种方式：① 点「＋ 从卡片库多选」，勾好后确认；② 点「▦ 任务块」，在已有任务块里点「应用到」；③ 点「▤ 项目套组」，按天数一次排好几天；④ 点「🎲 随机安排」，选灯号 → 抽取任务 → 点 <b>start</b>。'],
+  ['任务块怎么建','点主页「▦ 任务块」→ 在下方输入名字 → 在卡片列表里勾选（可用搜索、分级、大方向筛选）→ 点「保存任务块」。想改已有的：在上方列表点「编辑」，改名或改勾选后保存；想删掉点「删除」。'],
+  ['项目套组怎么用','点「▤ 项目套组」→ 填名称、起始日期、天数 → 给每一天选一个任务块（可以留「空白日子」不选）→ 点「应用到这些日子」。勾选「存为永久记忆项目套组模板」后，以后在下方列表点「从 … 起应用」就能一键复用。'],
+  ['遇到重复任务怎么办','追加时如果那天已经有同一个任务，会弹出提醒，逐项列出「日期 · 已存在 N 轮」。想再排一轮就点「全部追加」（每一轮单独打勾、单独记录心情和照片，次数不限）；不想重复就点「不追加重复项」；暂时不决定就点「取消」。'],
+  ['怎么单独调整某一天','点日历上的那一天，然后用上面的按钮给它加卡片；想删掉其中一条，点那张卡片右上角的 ✕ 即可。'],
+  ['当天的任务怎么排','每天的任务会自动按<b>红灯 → 黄灯 → 绿灯</b>排列，同一分级里按添加的先后排；被你打勾完成的会自动移到当天所有任务的最后面。'],
+  ['顶部显示的是什么','顶部进度条显示的是<b>所选日期当天</b>的完成情况（已完成几件 / 共几件、百分比）。日期和星期会跟着你点选的日期一起变；如果看的不是今天，旁边会出现「返回今天」按钮，点一下切回当天。'],
+  ['存档','数据只存在这台设备上。点右上「存档」可以导出备份、导入备份；每次版本更新前，系统还会自动留一份升级前的备份（最多 3 份），在「存档」里可以下载或一键恢复。']
 ];
 function openNews(){
   var el=$('newsList');if(!el)return;
